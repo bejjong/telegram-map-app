@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_fit"
+        android:title="전체 보기"
+        android:icon="@android:drawable/ic_menu_zoom"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_channel"
+        android:title="채널 설정"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_clear"
+        android:title="전체 삭제"
+        app:showAsAction="never" />
+
+</menu>

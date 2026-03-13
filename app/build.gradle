@@ -1,0 +1,64 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.telegrammap.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.telegrammap.app"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+
+        // 네이버 지도 Client ID - local.properties 또는 직접 입력
+        manifestPlaceholders = [NAVER_MAP_CLIENT_ID: "YOUR_NAVER_CLIENT_ID"]
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        viewBinding true
+    }
+}
+
+dependencies {
+    // AndroidX
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.lifecycle:lifecycle-service:2.7.0'
+    implementation 'androidx.work:work-runtime:2.9.0'
+
+    // 네이버 지도 SDK
+    implementation 'com.naver.maps:map-sdk:3.18.0'
+
+    // Retrofit + OkHttp (카카오 Geocoding API, Telegram API)
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
+
+    // Room DB (위치 누적 저장)
+    implementation 'androidx.room:room-runtime:2.6.1'
+    annotationProcessor 'androidx.room:room-compiler:2.6.1'
+
+    // Gson
+    implementation 'com.google.code.gson:gson:2.10.1'
+
+    // TDLib (Telegram User API) - JNI 방식
+    // 주의: TDLib은 직접 빌드하거나 아래 비공식 배포판 사용
+    implementation 'io.github.tdlibx:td-ktx:1.8.22'
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_dark">#121212</color>
+    <color name="toolbar_bg">#1E1E2E</color>
+    <color name="stats_bg">#1A1A2E</color>
+    <color name="accent_blue">#4A90E2</color>
+    <color name="warning_orange">#E67E22</color>
+    <color name="white">#FFFFFF</color>
+    <color name="heat_blue">#FF2196F3</color>
+    <color name="heat_yellow">#FFFFC107</color>
+    <color name="heat_red">#FFF44336</color>
+</resources>
